@@ -43,3 +43,7 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# WordPress stuff
+wordpress/themes/twentytwentyfive/*
+!wordpress/themes/twentytwentyfive/functions.php

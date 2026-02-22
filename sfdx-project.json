@@ -2,7 +2,14 @@
   "packageDirectories": [
     {
       "path": "force-app",
-      "default": true
+      "default": true,
+      "unpackagedMetadata": {
+        "path": "unpackaged"
+      }
+    },
+    {
+      "path": "unpackaged",
+      "default": false
     }
   ],
   "name": "lc02",

@@ -1,0 +1,34 @@
+<template>
+  <lightning-card  title="WordPress">
+    <lightning-button-icon 
+      lwc:if={wpMeta}
+      onclick={handleDoView}
+      icon-name="action:web_link"
+      alternative-text="View"
+      class="slds-m-left_xx-small" 
+      slot="actions"
+      title="View"></lightning-button-icon>
+    <lightning-button
+      lwc:if={sfwpId}
+      class="slds-m-left_xx-small" 
+      label="Publish"
+      slot="actions"
+      onclick={handleDoPublish}
+    ></lightning-button>
+    <template lwc:if={error}>
+      <pre class="error">{error}</pre>
+    </template>
+    <template lwc:if={isPublishing}>
+      <lightning-spinner alternative-text="Loading" size="xx-small"></lightning-spinner>
+    </template>
+    <template lwc:elseif={opportunity.data}>
+      <div lwc:if={sfwpId} >
+        <p class="slds-p-horizontal_small">Id: <em>{sfwpId}</em></p>
+        <p lwc:if={wpMeta} class="slds-p-horizontal_small">Status: <em>{wpMeta.statusLabel}</em></p>
+      </div>
+      <p 
+      lwc:else class="slds-p-horizontal_small">The <em>SFWP_Id__c</em> needs to be set before this can be used.</p>
+      <p slot="footer">Last published: <lightning-formatted-date-time value={lastPubDateTime}> </lightning-formatted-date-time></p>      
+    </template>
+</lightning-card>
+</template>
