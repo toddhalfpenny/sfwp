@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>SFWP_Last_Published_By__c</fullName>
+    <description>Salesforce=&gt;WordPress. Holds the user Id that last updated WordPress</description>
     <deleteConstraint>SetNull</deleteConstraint>
     <label>SFWP Last Published By</label>
     <referenceTo>User</referenceTo>
